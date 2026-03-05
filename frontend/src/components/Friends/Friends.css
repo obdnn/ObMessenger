@@ -1,0 +1,27 @@
+.sections {
+    width: 100%;
+    padding: 24px 32px;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.sections-grid:has(.empty-friends-text) {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-friends-text {
+    text-align: center;
+    font-size: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #888;
+    margin: 0;
+}

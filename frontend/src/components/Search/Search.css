@@ -1,0 +1,43 @@
+.sections {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    padding-bottom: 90px;
+}
+
+.sections-grid:has(> :only-child) {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .sections {
+        padding: 20px 16px;
+        max-width: 100%;
+    }
+
+    .sections-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sections {
+        padding: 16px 12px;
+    }
+
+    .sections-grid {
+        gap: 12px;
+        padding-bottom: 90px;
+    }
+}

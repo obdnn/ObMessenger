@@ -1,0 +1,169 @@
+.sections-grid-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 400px;
+    height: calc(100vh - 80px);
+    margin-top: 80px;
+    position: relative;
+}
+
+.sections-grid-chat::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    right: 0;
+    width: 1px;
+    height: 90%;
+
+    background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.15) 20%,
+            rgba(255, 255, 255, 0.15) 80%,
+            rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+}
+
+.chatlist-search-container {
+    padding: 16px;
+    position: relative;
+    z-index: 50;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+}
+
+.chatlist-search-container.focused {
+    transform: scale(1.007);
+}
+
+.chatlist-search-icon {
+    position: absolute;
+    left: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    z-index: 2;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.chatlist-search-container.focused .chatlist-search-icon {
+    color: rgba(255, 255, 255, 0.95);
+    transform: translateY(-50%) scale(1.1);
+    filter: drop-shadow(0 2px 4px rgba(90, 150, 255, 0.3));
+}
+
+.chatlist-search-input {
+    width: 100%;
+    padding: 14px 16px 14px 46px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    outline: none;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+
+.chatlist-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.chatlist-search-input:focus {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+    border-color: rgba(90, 150, 255, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(90, 150, 255, 0.15), 0 0 0 3px rgba(90, 150, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.search-dropdown {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 16px;
+    right: 16px;
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+}
+
+.search-dropdown-item {
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.search-dropdown-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5a96ff, #875aff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+}
+
+.chatlist-items {
+    flex: 1;
+    overflow-y: auto;
+    background: transparent;
+}
+
+.chatlist-empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .sections-grid-chat::after {
+        display: none;
+    }
+
+    .sections-grid-chat {
+        width: 100%;
+        height: 100vh;
+        margin-top: 0;
+        padding-top: 90px;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .sections-grid-chat {
+        padding-top: 120px;
+    }
+}

@@ -1,0 +1,289 @@
+.chatunit-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 18px;
+
+    background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.08) 0%,
+            rgba(255, 255, 255, 0.04) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chatunit-item:hover {
+    background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.12) 0%,
+            rgba(255, 255, 255, 0.06) 100%
+    );
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.15),
+            0 2px 8px rgba(0, 0, 0, 0.08);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.chatunit-item.active {
+    background: linear-gradient(
+            135deg,
+            rgba(90, 150, 255, 0.2) 0%,
+            rgba(140, 100, 255, 0.15) 100%
+    );
+    border-bottom-color: rgba(90, 150, 255, 0.25);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.2),
+            inset 0 0 20px rgba(90, 150, 255, 0.1),
+            0 2px 12px rgba(90, 150, 255, 0.15);
+}
+
+.chatunit-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    box-shadow:
+            0 4px 12px rgba(0, 0, 0, 0.12),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.chatunit-avatar span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+    background: linear-gradient(
+            135deg,
+            rgba(90, 150, 255, 0.25) 0%,
+            rgba(140, 100, 255, 0.2) 100%
+    );
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chatunit-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chatunit-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.chatunit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.chatunit-name {
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chatunit-last-time {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.chatunit-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.chatunit-last-message {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.chatunit-typing-text {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+    color: rgb(165, 165, 165);
+    font-style: normal;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+
+    animation: typingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes typingPulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-1px);
+    }
+}
+
+.chatunit-unread {
+    background: linear-gradient(
+            135deg,
+            rgba(90, 150, 255, 0.9) 0%,
+            rgba(33, 150, 243, 0.85) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    color: white;
+    border-radius: 12px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+            0 2px 8px rgba(90, 150, 255, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.context-menu {
+    position: fixed;
+
+    background: linear-gradient(
+            135deg,
+            rgba(30, 30, 30, 0.95) 0%,
+            rgba(20, 20, 20, 0.9) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.3),
+            0 4px 12px rgba(0, 0, 0, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
+    min-width: 160px;
+    padding: 6px;
+    overflow: hidden;
+
+    animation: contextMenuFadeIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes contextMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.context-menu button {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.context-menu button:hover {
+    background: linear-gradient(
+            135deg,
+            rgba(211, 47, 47, 0.25) 0%,
+            rgba(244, 67, 54, 0.2) 100%
+    );
+    color: #ff6b6b;
+    box-shadow:
+            inset 0 0 12px rgba(211, 47, 47, 0.1),
+            0 2px 8px rgba(211, 47, 47, 0.15);
+}
+
+.context-menu button:active {
+    background: linear-gradient(
+            135deg,
+            rgba(211, 47, 47, 0.35) 0%,
+            rgba(244, 67, 54, 0.3) 100%
+    );
+    transform: scale(0.98);
+    box-shadow:
+            inset 0 0 16px rgba(211, 47, 47, 0.2),
+            0 1px 4px rgba(211, 47, 47, 0.2);
+}
+
+@media (max-width: 768px) {
+    .chatunit-item {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .chatunit-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .chatunit-avatar span {
+        font-size: 1.3rem;
+    }
+
+    .chatunit-name {
+        font-size: 0.95rem;
+    }
+
+    .chatunit-last-message {
+        font-size: 13px;
+    }
+}

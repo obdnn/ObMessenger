@@ -1,0 +1,50 @@
+.nav {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    will-change: contents;
+}
+
+.nav-indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    border-radius: 999px;
+    pointer-events: none;
+
+    background: rgba(90, 150, 255, 0.35);
+    border: 1px solid rgba(90, 150, 255, 0.5);
+    box-shadow:
+            0 4px 16px rgba(90, 150, 255, 0.3),
+            0 2px 8px rgba(90, 150, 255, 0.2);
+    transition:
+            transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+            width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform, width;
+}
+
+.nav-indicator:hover {
+    box-shadow:
+            0 6px 20px rgba(90, 150, 255, 0.4),
+            0 2px 8px rgba(90, 150, 255, 0.25);
+}
+
+@media (max-width: 480px) {
+    .nav {
+        gap: 6px;
+        padding: 5px 10px;
+    }
+
+    .nav-indicator {
+        top: 5px;
+        bottom: 5px;
+        left: 5px;
+    }
+}
