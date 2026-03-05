@@ -7,6 +7,7 @@ __pycache__/
 *$py.class
 
 backend/.env
+frontend/.env
 
 media/
 staticfiles/
